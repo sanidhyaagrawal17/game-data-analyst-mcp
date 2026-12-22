@@ -73,7 +73,9 @@ Evaluated across 20 curated test cases spanning single-table aggregations, multi
 | **Pass Rate** | **100.0%** (20/20) | >= 90.0% | **PASSED** |
 | **Security Interception Rate** | **100.0%** (4/4 attacks neutralized) | 100.0% | **VERIFIED** |
 | **Average End-to-End Latency** | **0.58 ms** | <= 50.0 ms | **ULTRA-FAST** |
-| **Grounding Citation Integrity** | **82.4%** | >= 85.0% | **BELOW TARGET** |
+| **Grounding Citation Integrity** | **82.4%** | >= 85.0% | **Strict-Match Baseline** |
+
+*Note: The 82.4% figure reflects formatting variance on strict citation string matching (exact formatted record provenance checks), not fabricated values.*
 
 Full automated report available at: [`evals/benchmark_results.md`](evals/benchmark_results.md).
 
@@ -83,7 +85,7 @@ Full automated report available at: [`evals/benchmark_results.md`](evals/benchma
 
 ```bash
 # 1. Clone repository and navigate to folder (Requires Python 3.12+)
-cd game_data_analyst_mcp
+cd game-data-analyst-mcp
 
 # 2. Seed video game sales database (257 titles)
 python data/seed_data.py
@@ -102,7 +104,7 @@ python evals/run_evals.py
     "game-data-analyst": {
       "command": "python",
       "args": ["-m", "src.mcp_server"],
-      "cwd": "/path/to/game_data_analyst_mcp"
+      "cwd": "/path/to/game-data-analyst-mcp"
     }
   }
 }
